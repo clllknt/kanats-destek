@@ -1,0 +1,17 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Gel tavla atalım!</title><meta property="og:title" content="Gel tavla atalım!"><meta property="og:description" content="Tavla Atalım'da masaya davetlisin."><style>body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:420px;margin:0 auto;padding:2rem 1.25rem;text-align:center;background:#17100b;color:#f1e6d6}a{color:#e0a15a}a.d{display:block;margin:.75rem 0;padding:.9rem;border-radius:16px;background:#c9803f;color:#17100b;font-weight:600;text-decoration:none}#kod{font:700 32px ui-monospace,monospace;letter-spacing:4px;user-select:all}[hidden]{display:none!important}</style></head><body>
+<h1>Gel tavla atalım!</h1>
+<div id="var" hidden><p>Arkadaşının oyuncu kodu</p><p id="kod"></p><a class="d" id="ac">Uygulamada aç</a></div>
+<p id="yok" hidden>Bu bağlantıda oyuncu kodu yok ya da eksik. Arkadaşından yeniden göndermesini iste.</p>
+<a class="d" id="ios" hidden>App Store'dan indir</a><a class="d" id="android" hidden>Google Play'den indir</a>
+<p id="yakinda">Uygulama yüklü değilse mağaza bağlantıları yakında burada olacak.</p>
+<p><small>Invited to a game of backgammon: open the app, or enter the code above in Tavla Atalım.</small></p>
+<noscript><p>Kod için JavaScript gerekir.</p></noscript>
+<p><a href="../gizlilik.html">Gizlilik</a> · <a href="../destek.html">Destek</a></p>
+<script>
+const MAGAZA = { ios: '', android: '' }; // yayından sonra yalnız bu satır doldurulur
+const k = (new URLSearchParams(location.search).get('k') || '').toUpperCase(), $ = i => document.getElementById(i);
+if (/^[A-Z0-9]{8}$/.test(k)) { $('kod').textContent = k; $('ac').href = 'tavla://oyuncu/' + k; $('var').hidden = false; } else $('yok').hidden = false;
+const cihaz = /android/i.test(navigator.userAgent) ? ['android'] : /iphone|ipad|ipod/i.test(navigator.userAgent) ? ['ios'] : ['ios', 'android'];
+for (const m of cihaz) if (MAGAZA[m]) { $(m).href = MAGAZA[m]; $(m).hidden = false; $('yakinda').hidden = true; }
+</script>
+</body></html>
